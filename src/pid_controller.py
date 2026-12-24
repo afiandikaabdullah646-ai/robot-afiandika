@@ -36,6 +36,10 @@ class PIDController:
         self.previous_error = error
         return output
 
+    # Reset Integral
+    def reset_integral(self):
+        self.integral = 0.0
+
 
 if __name__ == "__main__":
     pid = PIDController(2.0, 0.5, 0.1)
