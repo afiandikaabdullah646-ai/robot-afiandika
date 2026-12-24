@@ -45,6 +45,14 @@ class TestPIDController(unittest.TestCase):
 
         self.assertEqual(pid.integral, -5.0)
 
+    def test_reset_integral(self):
+        pid = PIDController(2.0, 0.5, 0.1)
+
+        pid.compute(100, 80, 0.1)
+        pid.reset_integral()
+
+        self.assertEqual(pid.integral, 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
